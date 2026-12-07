@@ -1,0 +1,7 @@
+# Offline parser tests and Smatch++ scoring; no embedding models required.
+penman==1.3.1
+smatchpp==1.8.0
+mip==2.0.0
+cbcbox==2.935   # CBC build used by mip; fine_grained.py category scores change with other builds (REPRODUCE.md, Setup)
+python-dotenv
+requests

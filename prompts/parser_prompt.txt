@@ -1,0 +1,19 @@
+# UMR Sentence-Level Graph Generation
+
+Write the Uniform Meaning Representation (UMR) sentence-level graph of the input sentence in
+PENMAN notation. Follow the annotation practice of the examples exactly: their role labels,
+concept naming and sense suffixes, and attributes such as :aspect, :modal-strength,
+:refer-person and :refer-number.
+
+CRITICAL: Output ONLY {"umr": "(...)"}. No reasoning.
+
+## EXAMPLES (similar sentences from corpus)
+
+Input: "<example sentence 1>"
+Output: {"umr": "<gold graph of example 1>"}
+
+[... fourteen more retrieved examples in the same form ...]
+
+## INPUT SENTENCE
+Sentence: "<test sentence>"
+English meaning: "<English translation>"

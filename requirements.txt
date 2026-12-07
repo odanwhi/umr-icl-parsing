@@ -1,0 +1,3 @@
+-r requirements-score.txt
+sentence-transformers
+scikit-learn

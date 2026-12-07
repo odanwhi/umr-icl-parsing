@@ -1,0 +1,165 @@
+{
+ "both": {
+  "n": 60,
+  "human": 0.6235,
+  "system": 0.6217,
+  "diff": -0.0018,
+  "ci95": [
+   -0.0294,
+   0.0242
+  ],
+  "run_means": [
+   0.62,
+   0.6216,
+   0.6234
+  ],
+  "human_core": 0.6372,
+  "system_core": 0.6411,
+  "core_ci95": [
+   -0.0247,
+   0.0313
+  ],
+  "system_ge_human": 36,
+  "parsed": 180
+ },
+ "gold_a": {
+  "n": 30,
+  "human": 0.6235,
+  "system": 0.6187,
+  "diff": -0.0048,
+  "ci95": [
+   -0.0465,
+   0.0345
+  ],
+  "run_means": [
+   0.6171,
+   0.6159,
+   0.6232
+  ],
+  "human_core": 0.6372,
+  "system_core": 0.6395,
+  "core_ci95": [
+   -0.0429,
+   0.0452
+  ],
+  "system_ge_human": 20,
+  "parsed": 90
+ },
+ "gold_b": {
+  "n": 30,
+  "human": 0.6235,
+  "system": 0.6246,
+  "diff": 0.0011,
+  "ci95": [
+   -0.0356,
+   0.0361
+  ],
+  "run_means": [
+   0.623,
+   0.6273,
+   0.6235
+  ],
+  "human_core": 0.6372,
+  "system_core": 0.6428,
+  "core_ci95": [
+   -0.0317,
+   0.0411
+  ],
+  "system_ge_human": 16,
+  "parsed": 90
+ },
+ "by_doc": {
+  "chinese_umr-0010.umr": {
+   "n": 12,
+   "human": 0.6447,
+   "system": 0.6414,
+   "diff": -0.0033,
+   "ci95": [
+    -0.0657,
+    0.0568
+   ],
+   "run_means": [
+    0.639,
+    0.6348,
+    0.6504
+   ],
+   "human_core": 0.6652,
+   "system_core": 0.6637,
+   "core_ci95": [
+    -0.0681,
+    0.0637
+   ],
+   "system_ge_human": 7,
+   "parsed": 36
+  },
+  "chinese_umr-0015.umr": {
+   "n": 18,
+   "human": 0.6093,
+   "system": 0.6036,
+   "diff": -0.0057,
+   "ci95": [
+    -0.0642,
+    0.0451
+   ],
+   "run_means": [
+    0.6024,
+    0.6033,
+    0.6051
+   ],
+   "human_core": 0.6185,
+   "system_core": 0.6234,
+   "core_ci95": [
+    -0.0597,
+    0.0596
+   ],
+   "system_ge_human": 13,
+   "parsed": 54
+  },
+  "chinese_umr-0019.umr": {
+   "n": 18,
+   "human": 0.6093,
+   "system": 0.6262,
+   "diff": 0.0169,
+   "ci95": [
+    -0.0365,
+    0.063
+   ],
+   "run_means": [
+    0.6233,
+    0.6288,
+    0.6266
+   ],
+   "human_core": 0.6185,
+   "system_core": 0.6411,
+   "core_ci95": [
+    -0.0328,
+    0.0693
+   ],
+   "system_ge_human": 11,
+   "parsed": 54
+  },
+  "chinese_umr-0020.umr": {
+   "n": 12,
+   "human": 0.6447,
+   "system": 0.6222,
+   "diff": -0.0225,
+   "ci95": [
+    -0.068,
+    0.025
+   ],
+   "run_means": [
+    0.6226,
+    0.625,
+    0.6189
+   ],
+   "human_core": 0.6652,
+   "system_core": 0.6453,
+   "core_ci95": [
+    -0.0624,
+    0.0255
+   ],
+   "system_ge_human": 5,
+   "parsed": 36
+  }
+ }
+}

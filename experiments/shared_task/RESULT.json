@@ -1,0 +1,77 @@
+{
+ "arp": {
+  "n": 55,
+  "claude": 0.5756,
+  "orange": 0.4278,
+  "sema": 0.3433,
+  "claude_minus_orange": [
+   0.0952,
+   0.2018
+  ],
+  "claude_minus_sema": [
+   0.1862,
+   0.2807
+  ],
+  "parsed": 55
+ },
+ "nv": {
+  "n": 163,
+  "claude": 0.5428,
+  "orange": 0.3849,
+  "sema": 0.2604,
+  "claude_minus_orange": [
+   0.1372,
+   0.179
+  ],
+  "claude_minus_sema": [
+   0.2584,
+   0.3067
+  ],
+  "parsed": 163
+ },
+ "zh": {
+  "n": 236,
+  "claude": 0.6242,
+  "orange": 0.5372,
+  "sema": 0.4539,
+  "claude_minus_orange": [
+   0.0733,
+   0.1009
+  ],
+  "claude_minus_sema": [
+   0.1492,
+   0.191
+  ],
+  "parsed": 236
+ },
+ "en": {
+  "n": 195,
+  "claude": 0.5711,
+  "orange": 0.4495,
+  "sema": 0.4331,
+  "claude_minus_orange": [
+   0.1005,
+   0.1433
+  ],
+  "claude_minus_sema": [
+   0.1099,
+   0.166
+  ],
+  "parsed": 194
+ },
+ "en_not_in_training": {
+  "n": 158,
+  "claude": 0.4907,
+  "orange": 0.4188,
+  "sema": 0.4149,
+  "claude_minus_orange": [
+   0.055,
+   0.0888
+  ],
+  "claude_minus_sema": [
+   0.0513,
+   0.1007
+  ],
+  "parsed": 194
+ }
+}

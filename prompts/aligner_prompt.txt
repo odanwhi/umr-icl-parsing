@@ -1,0 +1,19 @@
+# UMR node-token alignment
+
+For the input sentence and its UMR sentence graph, align every node variable to the tokens it comes from.
+Tokens are numbered from 1. Write one line per variable in the order of the graph: `variable: start-end`,
+with several ranges separated by commas, and `0-0` when no token corresponds (e.g. abstract concepts).
+Follow the alignment practice of the examples. Output only the alignment lines.
+
+## EXAMPLES
+
+Tokens: 1:<token> 2:<token> ...
+Graph: <gold graph>
+Alignment:
+<variable>: <start>-<end>
+[... one line per variable; then seven more examples in the same form ...]
+
+## INPUT
+Tokens: 1:<token> 2:<token> ...
+Graph: <graph to align>
+Alignment:

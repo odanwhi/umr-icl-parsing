@@ -1,0 +1,21 @@
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+.venv/
+.emb-cache/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Upstream licensed UMR data and derived local datasets (never commit)
+data/raw/
+data/dataset_native/
+experiments/human_zh/pairs.jsonl
+experiments/human_zh/data_a/
+experiments/human_zh/data_b/
+outputs/official/*/umr/
+outputs/official/*/align_in.jsonl
+
+# Generated figures
+figures/
