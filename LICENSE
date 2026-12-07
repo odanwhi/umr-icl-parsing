@@ -22,6 +22,6 @@ SOFTWARE.
 
 ---
 
-Note: this MIT license covers the code in code/ and mappings/*.py only.
-See README.md "Data provenance and license" for the terms covering the
-contents of data/.
+Note: this MIT license covers all code and scripts in code/, experiments/, and scripts/.
+See README.md ("Data Licensing & Compliance") and data/README.md for the terms covering
+upstream UMR data and model outputs under data/ and outputs/.

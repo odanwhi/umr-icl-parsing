@@ -37,7 +37,7 @@ def main():
     unseen = set()
     for g in sorted(glob.glob(str(R / "test-gold/en-*.umr"))):
         for i, (s, _) in enumerate(read(g)):
-            if not (key(s) in seen and len(s.split()) >= 3):
+            if key(s) not in seen:
                 unseen.add((Path(g).name, i))
     out = {}
     langs = sorted({l for l, _ in by}, key=list(LANG).index)

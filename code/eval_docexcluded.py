@@ -283,11 +283,11 @@ def generate(args):
     sentences, golds, docs, engs, train, test = plan(args.lang, args.data_dir, args.tests, args.gold == "native", args.no_translation, args.indices)
     out = args.output_dir / f"{tag(args)}_raw.jsonl"
     outs = [out] if args.repeats == 1 else [args.output_dir / f"r{k}" / out.name for k in range(1, args.repeats + 1)]
+    if args.limit:  # pilot runs: fix the seeded sample FIRST so resuming never shifts the sample set
+        test = sorted(random.Random(f"pilot/{args.lang}").sample(test, min(args.limit, len(test))))
     done = set.intersection(*[{json.loads(line)["index"] for line in o.read_text(encoding="utf-8").splitlines()} if o.exists() else set()
                               for o in outs])
     todo = [i for i in test if i not in done]
-    if args.limit:  # pilot runs: a fixed, seeded sample of the remaining sentences
-        todo = sorted(random.Random(f"pilot/{args.lang}").sample(todo, min(args.limit, len(todo))))
     print(json.dumps(dict(lang=args.lang, tests=args.tests, pool=len(train), test=len(test),
                           todo=len(todo), model=args.model, output=str(out))), flush=True)
     if args.dry_run or not todo:
@@ -398,6 +398,7 @@ def published(lang, sentences, test):
 
 
 def score(args):
+    import penman
     from smatchpp import Smatchpp, solvers
     scorer = Smatchpp(alignmentsolver=solvers.ILP())
     sentences, golds, docs, engs, train, test = plan(args.lang, args.data_dir, args.tests, args.gold == "native", args.no_translation, args.indices)
@@ -435,10 +436,20 @@ def score(args):
     by_doc = {}
     for i in test:
         by_doc.setdefault(docs[i], []).append(new[i])
+    def _penman_ok(pred):
+        if not pred:
+            return False
+        try:
+            penman.decode(safe(pred) if native else pred)
+            return True
+        except Exception:
+            return False
+
     result = dict(lang=args.lang, tests=args.tests, gold=args.gold, translation=not args.no_translation,
                   n=len(test), macro_f1=sum(new.values()) / len(test),
                   macro_f1_without_aspect_modal_refer=core,
-                  parse_rate=sum(bool(records[i]["pred_raw"]) for i in test) / len(test),
+                  parse_rate=sum(_penman_ok(records[i]["pred_raw"]) for i in test) / len(test),
+                  nonempty_output_rate=sum(bool(records[i]["pred_raw"]) for i in test) / len(test),
                   fewer_than_k_examples=sum(records[i]["examples"] < args.k for i in test),
                   by_document={d: dict(n=len(v), macro_f1=sum(v) / len(v)) for d, v in sorted(by_doc.items())},
                   paired=dict(n=len(paired),

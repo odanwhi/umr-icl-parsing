@@ -26,7 +26,7 @@ Download UMR 2.0, UMR 2.2, and `umrtools` as described in [`data/README.md`](dat
 bash scripts/prepare_data.sh
 ```
 
-This builds `data/dataset_native/` (applying the two source-format repairs for missing slash space and trailing alignment comments to gold/example graphs, never to parser outputs) and generates the Chinese twice-annotated split under `experiments/human_zh/`.
+This builds `data/dataset_native/` strictly from the official UMR 2.0 release (using `data/english_manifest.jsonl`, which stores only the `(source_file, sent_id)` list of the 3,025 English sentences, and applying the two source-format repairs for missing slash space and trailing alignment comments to gold/example graphs, never to parser outputs) and generates the Chinese twice-annotated split under `experiments/human_zh/`.
 
 ## 3. Model Settings and Routes
 
@@ -45,7 +45,8 @@ Five Claude API requests that failed when credit ran out (1 Navajo random, 1 Ara
 To verify all headline tables from the released parser outputs with **zero API calls**:
 
 ```bash
-python3 scripts/verify_all_tables.py
+python3 scripts/verify_all_tables.py                 # full Smatch++ & table verification
+python3 scripts/verify_all_tables.py --run-official  # also runs Perl official juːmæʧ rescoring (--reuse-alignments)
 ```
 
 To also rescore the official `juːmæʧ` main metric using the released `align_out.jsonl` files (zero aligner API calls):
@@ -91,8 +92,13 @@ done
 python3 code/eval_docexcluded.py generate --lang english --tests paper --gold native --data-dir "$D" \
   --backend anthropic --model claude-opus-5-5 --effort medium --repeats 3 --output-dir outputs/api_opus55/main
 # Comparison conditions: add --examples random | --no-translation | --k 0
+# Zero-cost SETUP paired-bootstrap verification from released per-sentence scores:
+python3 code/score_setup_native.py --from-saved-scores
+# Live SETUP rescoring (after running the released BiBL checkpoint to outputs/setup/setup_stage1_preds.jsonl):
 python3 code/score_setup_native.py
 ```
+
+**Reproducing SETUP predictions from scratch:** Clone `https://github.com/ACNLPlab/UMR_Parsing` (`BiBL/`), download the released BiBL checkpoint (Google Drive id `1eoxzvzaRXxgC79mCXmb_W6sfcCYFKZyo`, md5 prefix `cc83a829de30a6a0`, base model `facebook/bart-large`), run in a Python 3.8 + `torch==1.10.0` + `transformers==2.11.0` environment with `python bin/predict_amrs.py --beam-size 3 --batch-size 100 --penman-linearization --use-pointer-tokens`, and save the 300 test predictions as `outputs/setup/setup_stage1_preds.jsonl` (`{"i", "sentence", "pred_stage1"}`). Because raw SETUP outputs are not redistributed here, `outputs/setup/setup_per_sentence_scores.json` ships the 300 numeric per-sentence Smatch++ scores so the 3-run paired bootstrap (`76.9` vs `73.9`, `−2.9`, `p = 0.0024`) can be verified at zero cost.
 
 ### Chinese Second Annotator
 

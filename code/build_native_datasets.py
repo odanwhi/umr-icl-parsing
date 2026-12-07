@@ -12,12 +12,11 @@ import sys
 from pathlib import Path
 
 import penman
-from project_paths import DATASET, ROOT
-
-sys.path.insert(0, str(ROOT / "code" / "regenerate_multilingual"))
-from parse_multilingual import parse_umr_file  # noqa: E402
+from paths import REPO_ROOT
+from parse_multilingual import parse_umr_file
 
 SEPARATOR = "#" * 80
+DEFAULT_ENGLISH_MANIFEST = REPO_ROOT / "data" / "english_manifest.jsonl"
 
 
 def repair(graph):
@@ -28,19 +27,29 @@ def repair(graph):
     return re.sub(r"\((\w+)\s*/\s*(?=\S)", r"(\1 / ", graph)
 
 
-def english(raw_dir):
-    wanted = [json.loads(s) for s in (DATASET / "metadata.jsonl").read_text(encoding="utf-8").splitlines()]
-    sentences = [s.strip() for s in (DATASET / "sentences.txt").read_text(encoding="utf-8").splitlines() if s.strip()]
-    graphs = {}
+def english(raw_dir, manifest=DEFAULT_ENGLISH_MANIFEST):
+    """Rebuild the 3,025 English sentences and native UMR graphs strictly from the official UMR 2.0
+    release using only the (source_file, sent_id) manifest (no pre-built dataset dependency)."""
+    wanted = [json.loads(s) for s in Path(manifest).read_text(encoding="utf-8").splitlines() if s.strip()]
+    entries = {}
     for name in sorted({m["source_file"] for m in wanted}):
         for block in (raw_dir / "english" / "umr_data" / name).read_text(encoding="utf-8").split(SEPARATOR):
             sent_id = re.search(r"sent_id\s*=\s*(\S+)", block)
+            if not sent_id:
+                continue
+            sm = re.search(r"^Sentence:\s*(.+)$", block, re.M)
+            if sm:
+                sentence = " ".join(sm.group(1).split())
+            else:
+                wm = re.search(r"^Words:\s*(.+)$", block, re.M)
+                sentence = " ".join(wm.group(1).split()) if wm else ""
             graph = re.search(r"# sentence level graph:\s*\n(\(.+?)\n\s*\n", block + "\n\n", re.DOTALL)
-            if sent_id and graph:
-                graphs.setdefault((name, sent_id.group(1)), " ".join(graph.group(1).split()))
+            if graph:
+                entries.setdefault((name, sent_id.group(1)), (sentence, " ".join(graph.group(1).split())))
     rows = []
-    for meta, sentence in zip(wanted, sentences, strict=True):
-        rows.append(dict(sentence=sentence, graph=graphs[(meta["source_file"], meta["sent_id"])],
+    for meta in wanted:
+        sentence, graph = entries[(meta["source_file"], meta["sent_id"])]
+        rows.append(dict(sentence=sentence, graph=graph,
                          meta=dict(meta, english_translation=None)))
     return rows
 

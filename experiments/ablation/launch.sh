@@ -3,10 +3,11 @@
 # Ablations on UMR 2.0 use a fixed seeded sample of 100 test sentences per language (--limit 100; the same
 # sentences in every condition), compared pairwise with the main runs on those sentences.
 # Submit: launch.sh <stage>.  Collect (waits for each batch): NOWAIT= launch.sh <stage>. Every command resumes.
-set -u
-cd "$(dirname "$0")/../../code"
-export HF_HOME=${HF_HOME:-$(cd ../.. && pwd)/.hf-cache}
-D="${UMR_DATA_DIR:-$PWD/data}/dataset_native"
+set -euo pipefail
+REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+cd "$REPO_ROOT/code"
+export HF_HOME="${HF_HOME:-$REPO_ROOT/.hf-cache}"
+D="${UMR_DATA_DIR:-$REPO_ROOT/data}/dataset_native"
 LOW="arapaho kukama navajo sanapana"; TRANS="arapaho kukama navajo"
 O=claude-opus-5-5; S=claude-sonnet-5-5; H=claude-haiku-5-5
 gen() {  # gen <outdir> <lang> [options...]

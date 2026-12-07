@@ -107,7 +107,13 @@ if __name__ == "__main__":
             for (n, i), g in sorted(renamed.items()):
                 f.write(json.dumps(dict(file=n, i=i, alignment=[[v, "0-0"] for v in dict.fromkeys(re.findall(r"\((\S+)\s*/", g))]),
                                    ensure_ascii=False) + "\n")
-    elif not (a.reuse_alignments and (work / "align_out.jsonl").exists()):
+    elif a.reuse_alignments:
+        if not (work / "align_out.jsonl").exists():
+            raise FileNotFoundError(
+                f"--reuse-alignments requested, but cached alignments not found at {work / 'align_out.jsonl'}. "
+                "Refusing to call the live aligner API under --reuse-alignments."
+            )
+    else:
         subprocess.run([sys.executable, str(HERE / "align_llm.py"), a.aligner, str(work / "align_in.jsonl"),
                         str(work / "align_out.jsonl"), "--workers", "8"], check=True)
     out_rows = [json.loads(l) for l in open(work / "align_out.jsonl")]
