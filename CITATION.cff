@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this code, prompts, or released outputs, please cite our paper."
+type: software
+title: "In-Context UMR Parsing with Retrieved Examples"
+abstract: "Code, prompts, raw parser outputs, and reproducible scoring scripts for In-Context UMR Parsing with Retrieved Examples: A Comparison with Fine-Tuned Parsers and a Second Annotator."
+authors:
+  - family-names: Oh
+    given-names: Danhwi
+    affiliation: "Department of AI Software, Kangwon National University"
+    email: daniel08@kangwon.ac.kr
+  - family-names: Kim
+    given-names: Changgyun
+    affiliation: "Department of Advanced AI Engineering, Kangwon National University"
+    email: tiockdrbs@kangwon.ac.kr
+repository-code: "https://github.com/odanwhi/umr-icl-parsing"
+url: "https://github.com/odanwhi/umr-icl-parsing"
+license: MIT
+keywords:
+  - Uniform Meaning Representation
+  - semantic parsing
+  - large language models
+  - in-context learning
+  - low-resource languages
+  - annotation conventions
+  - shared task
+preferred-citation:
+  type: article
+  title: "In-Context UMR Parsing with Retrieved Examples: A Comparison with Fine-Tuned Parsers and a Second Annotator"
+  authors:
+    - family-names: Oh
+      given-names: Danhwi
+    - family-names: Kim
+      given-names: Changgyun
+  year: 2026
