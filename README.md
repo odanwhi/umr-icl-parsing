@@ -43,8 +43,3 @@ For full end-to-end regeneration commands (including LLM API calls, model checkp
   - English UMR 2.0 data is licensed under **CC BY-SA 4.0** (attribution: Bonn et al., 2024).
 
 If you use UMR data, please cite Bonn et al. (2024), *Building a broad infrastructure for Uniform Meaning Representations*, LREC-COLING 2024, pp. 2537–2547.
-
-## Contact
-
-- Danhwi Oh — Department of AI Software, Kangwon National University (`daniel08@kangwon.ac.kr`)
-- Changgyun Kim (corresponding author) — Department of Advanced AI Engineering, Kangwon National University (`tiockdrbs@kangwon.ac.kr`)
