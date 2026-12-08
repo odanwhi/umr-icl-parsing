@@ -5,20 +5,11 @@ Code, prompts, raw parser outputs, and scoring scripts for:
 > **In-Context UMR Parsing with Retrieved Examples: A Comparison with Fine-Tuned Parsers and a Second Annotator**  
 > Danhwi Oh and Changgyun Kim (Kangwon National University)
 
-## What Is Included
+## Overview
 
-This standalone repository contains everything needed to reproduce every table and figure in the paper without external parent-directory dependencies:
+This repository provides the implementation, prompts, model outputs, and evaluation scripts for a training-free Uniform Meaning Representation (UMR) parser that retrieves the fifteen most similar annotated sentences from an example pool and passes them as in-context examples to a large language model.
 
-- `prompts/` — Exact system, parser, and node–token aligner prompts used in the paper.
-- `code/` — Sentence-encoder retrieval, document-excluded evaluation, dataset builder, and centralized path configuration (`code/paths.py`).
-- `experiments/` — All five experimental suites reported in the paper:
-  - `shared_task/` — UMR 2.2 seven-language comparison against Orange and Sema (Smatch++ and official `juːmæʧ`).
-  - `human_zh/` — Chinese twice-annotated second-annotator comparison.
-  - `human_alt/` — English UMR-style vs. whole-pool annotation-style comparison.
-  - `ablation/` — Design-choice ablations (number of examples, BM25, retrieval by translation, pool size, cross-lingual pool, reasoning effort, model choice).
-  - `analysis/` — Fine-grained triple-category F1, paired bootstrap statistics, and figure generation.
-- `outputs/` — Raw model outputs (`pred_raw`, `response`, metadata, and node–token alignments `align_out.jsonl`) so every score in the paper can be recomputed at **zero API cost**.
-- `scripts/` — `prepare_data.sh` (rebuilds local datasets from official UMR releases) and `verify_all_tables.py` (one-command zero-cost verification of headline tables).
+It reproduces all experiments reported in the paper—including the UMR 2.2 seven-language shared-task comparison against fine-tuned parsers, the Chinese twice-annotated comparison, the English and Czech annotation-style analyses, the five-language UMR 2.0 design-choice ablations, and fine-grained error analyses—and allows every reported score to be verified from the released outputs at zero API cost.
 
 ## Quick Start (Zero-Cost Score Verification)
 
